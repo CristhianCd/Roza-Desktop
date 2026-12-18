@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#210d1a">
+  <meta name="description" content="Roza, software contable para Windows en Perú. Importa compras y ventas desde SIRE, genera asientos por lote y revisa el cierre de cada empresa.">
+  <title>Roza | Software contable para Perú con SIRE y asientos por lote</title>
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Roza">
+  <meta property="og:title" content="Roza · Software contable para Perú">
+  <meta property="og:description" content="Del SIRE al Libro Diario. Revisa tus compras y ventas, genera asientos por lote y controla los saldos de cada empresa.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Roza | Software contable para Perú con SIRE y asientos por lote",
+    "inLanguage": "es-PE",
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "Roza",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows",
+      "inLanguage": "es-PE",
+      "description": "Software contable multiempresa para estudios contables en Perú.",
+      "featureList": ["Importación de compras y ventas del SIRE de SUNAT", "Asientos contables por lote", "Asientos de destino automáticos", "Cuentas por cobrar y pagar", "Migración desde MasterCont", "Libros y estados financieros", "Respaldos cifrados por empresa"]
+    }
+  }
+  </script>
+  <script>
+    try {
+      if (localStorage.getItem('roza-web-tema') === 'oscuro') document.documentElement.dataset.theme = 'oscuro'
+    } catch {}
+  </script>
+  <link rel="icon" href="public/roza.svg">
+  <link rel="stylesheet" href="public/geist.css">
+  <link rel="stylesheet" href="roza.css">
+  <noscript>
+    <style>
+      .theme, .menu, .pill, .actions, .more, .enlarge, .switch, .filters, .text-link, .steps button::after, .device-tabs, .entry-toggle { display: none }
+      .steps p[hidden] { display: block }
+      #tecnica[hidden] { display: table-row-group }
+      @media (max-width: 680px) { #tecnica[hidden] { display: block } }
+    </style>
+  </noscript>
+  <script defer src="roza.js"></script>
+</head>
+<body id="inicio">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8a1.3 1.3 0 0 1 2-1l12 7.1a1.3 1.3 0 0 1 0 2.2L8 20.2a1.3 1.3 0 0 1-2-1Z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="files" viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="15" rx="2"/><path d="M16 21H5a2 2 0 0 1-2-2V8m9 0h5m-5 4h3"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 21Q9 18 2 19V4q7-1 10 2 3-3 10-2v15q-7-1-10 2Zm0-15v15"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18M10 7h.5m3 0h.5m-4 4h.5m3 0h.5M10 21v-5h4v5"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-6 16-6 16 0v2"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="xml" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6m-10 4-2 2.5 2 2.5m4-5 2 2.5-2 2.5"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12m9-5-9 5-9-5m4.5-2.5 9 5"/></symbol>
+    <symbol id="cycle" viewBox="0 0 24 24"><path d="M3 11A9 9 0 0 1 19 6l2 2m0-5v5h-5m5 5A9 9 0 0 1 5 18l-2-2m0 5v-5h5"/></symbol>
+    <symbol id="bank" viewBox="0 0 24 24"><path d="m2 8 10-6 10 6H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></symbol>
+    <symbol id="trend" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l5-6 4 3 5-7m-5 0h5v5"/></symbol>
+    <symbol id="devices" viewBox="0 0 24 24"><rect x="15" y="9" width="7" height="13" rx="1.5"/><path d="M11 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1M7 20h4m-1 0v-4"/></symbol>
+  </svg>
+  <a class="skip" href="#funciones">Saltar a las funciones</a>
+  <header class="masthead">
+      <div class="bar wrap">
+        <a class="brand" href="#inicio"><span></span>Roza</a>
+        <nav id="navigation" aria-label="Principal">
+          <a href="#funciones">Funciones</a>
+          <a href="#destacados">Destacados</a>
+          <a href="#galeria">Galería</a>
+          <a href="#comparativa">Comparativa</a>
+          <a href="#tecnologia">Tecnología</a>
+          <a href="#futuro">Futuro</a>
+          <a href="#preguntas">Preguntas</a>
+          <a href="manual.html">Manual de uso</a>
+        </nav>
+        <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Modo nocturno" title="Modo nocturno">
+          <svg aria-hidden="true"><use href="#sun"/></svg><svg aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+        <button class="pill small" data-demo>Probar gratis <svg><use href="#out"/></svg></button>
+        <button class="menu" aria-label="Menú" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+      </div>
+      <div class="reading" aria-hidden="true"></div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="principal">
+      <div class="aura" aria-hidden="true"></div>
+      <div class="intro">
+        <span class="badge"><span class="flag" aria-hidden="true"></span> Software contable para Perú</span>
+        <h1 id="principal">El software contable <em>del futuro.</em></h1>
+        <p>Importa compras y ventas del SIRE de SUNAT, genera asientos por lote y prepara tus reportes en un solo lugar.</p>
+        <div class="actions">
+          <button class="pill" data-demo>Probar gratis <svg><use href="#arrow"/></svg></button>
+          <button class="pill outline" data-tour><svg><use href="#play"/></svg> Ver recorrido</button>
+        </div>
+      </div>
+      <button class="preview" data-slide="graficos" aria-label="Ampliar captura de los gráficos de Roza">
+        <img src="public/capturas/graficos.webp" width="2100" height="1365" fetchpriority="high" alt="Panel de Roza con el Debe por día y los comprobantes por subdiario">
+        <span class="enlarge"><svg><use href="#expand"/></svg></span>
+      </button>
+    </section>
+
+    <section class="features wrap block" id="funciones">
+      <div class="kicker">Funciones de Roza</div>
+      <h2>Del comprobante <em>al cierre.</em></h2>
+      <div class="showcase">
+        <div class="steps">
+          <h3><button data-feature="documentos" aria-expanded="true" aria-controls="detalle-1"><svg><use href="#files"/></svg> Compras y ventas del SIRE</button></h3>
+          <p id="detalle-1">Importa las propuestas de compras (RCE) y ventas (RVIE) desde SUNAT o desde un TXT o ZIP. Identifica duplicados y comprueba qué documentos siguen sin asiento o sin XML.</p>
+          <h3><button data-feature="lote" aria-expanded="false" aria-controls="detalle-2"><svg><use href="#layers"/></svg> Asientos por lote</button></h3>
+          <p id="detalle-2" hidden>Aplica plantillas a un máximo de 1.000 documentos válidos por lote. Revisa partidas y totales antes de confirmar. Después, localiza cada asiento por RUC, glosa o cuenta.</p>
+          <h3><button data-feature="reportes" aria-expanded="false" aria-controls="detalle-3"><svg><use href="#book"/></svg> Libros y estados financieros</button></h3>
+          <p id="detalle-3" hidden>Desde un importe del balance, sigue el movimiento hasta el Mayor y el asiento original. Exporta tus reportes en Excel o PDF para compartirlos con el cliente.</p>
+          <h3><button data-feature="respaldos" aria-expanded="false" aria-controls="detalle-4"><svg><use href="#database"/></svg> Respaldos por empresa</button></h3>
+          <p id="detalle-4" hidden>Programa copias diarias cifradas y verifica su contenido. Si necesitas recuperar un RUC, puedes restaurarlo desde la copia general sin reemplazar las demás empresas.</p>
+        </div>
+        <figure>
+          <button class="screen" data-slide="documentos" aria-label="Ampliar captura seleccionada">
+            <img width="2100" height="1365" loading="lazy" src="public/capturas/documentos.webp" alt="Bandeja de documentos tributarios">
+            <span class="enlarge"><svg><use href="#expand"/></svg></span>
+          </button>
+          <figcaption>Capturas de Roza con datos de ejemplo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div id="destacados" class="wrap">
+      <section class="story" id="asientos-por-lote" aria-labelledby="lote-title">
+        <div class="story-copy">
+          <div class="kicker">SIRE y asientos por lote</div>
+          <h2 id="lote-title">124 compras. <em>Solo 12 por revisar.</em></h2>
+          <p>De las 124 compras de este ejemplo, 112 ya tienen asiento. Roza separa las pendientes y propone una plantilla según tus reglas de tipo, serie, RUC o IGV.</p>
+          <p>Revisa las partidas y el total antes de confirmar hasta <strong>1.000 documentos por lote</strong>. Si falla una fila, se cancela toda la operación.</p>
+          <button class="more" data-slide="lote">Ver el lote en Roza <svg><use href="#arrow"/></svg></button>
+        </div>
+        <div class="stage batch">
+          <div class="sample">
+            <div class="sample-head">Compras · RCE <span>Septiembre 2026</span></div>
+            <div class="breakdown">
+              <div class="donut">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51"/><circle cx="60" cy="60" r="51" pathLength="124"/></svg>
+                <strong>124</strong>compras
+              </div>
+              <div class="legend">
+                <div>Contabilizadas <b>112</b></div>
+                <div>Pendientes <b>12</b></div>
+              </div>
+            </div>
+            <div class="slip">
+              <svg><use href="#check"/></svg><span>12 asientos listos para revisar<small>Debe y Haber del lote</small></span>
+              <strong>S/ 20,562.68</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="story" id="destinos" aria-labelledby="destinos-title">
+        <div class="story-copy">
+          <div class="kicker">Destinos automáticos</div>
+          <h2 id="destinos-title">Registra la compra. <em>Roza genera el destino.</em></h2>
+          <p>Configura una regla por cuenta y elige cuándo aplicarla. Roza puede generar el destino al contabilizar cada comprobante o consolidar los movimientos al final del mes.</p>
+          <p>Prueba la regla de la cuenta 6011. El costo de la mercadería pasa a existencias y se mantienen el IGV y la deuda con el proveedor.</p>
+        </div>
+        <div class="entry-demo">
+          <div class="entry-card">
+            <div class="sample-head" id="compra-title">Compra de mercadería <span>Ejemplo</span></div>
+            <table aria-labelledby="compra-title">
+              <thead><tr><th scope="col">Cuenta</th><th scope="col">Debe</th><th scope="col">Haber</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">6011 Mercaderías</th><td>19,045.81</td><td></td></tr>
+                <tr><th scope="row">40111 IGV</th><td>3,428.25</td><td></td></tr>
+                <tr><th scope="row">4212 Proveedores</th><td></td><td>22,474.06</td></tr>
+              </tbody>
+              <tbody id="destino-filas" hidden>
+                <tr><th scope="row">20111 Mercaderías</th><td>19,045.81</td><td></td></tr>
+                <tr><th scope="row">6111 Variación</th><td></td><td>19,045.81</td></tr>
+              </tbody>
+              <tfoot aria-live="polite" aria-atomic="true"><tr><th scope="row">Total</th><td>22,474.06</td><td>22,474.06</td></tr></tfoot>
+            </table>
+            <button class="entry-toggle" aria-controls="destino-filas" aria-expanded="false">Generar asiento de destino</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="story" id="cuentas-por-cobrar" aria-labelledby="cartera-title">
+        <div class="story-copy">
+          <div class="kicker">Cuentas por cobrar y pagar</div>
+          <h2 id="cartera-title">¿A quién toca <em>cobrar hoy?</em></h2>
+          <p>Separa las facturas vencidas de las que vencen en los próximos siete días. Consulta el saldo por cliente o proveedor y revisa los pagos aplicados a cada documento.</p>
+          <p>Prueba los dos filtros con esta cartera de ejemplo al 30 de septiembre.</p>
+          <button class="more" data-slide="cartera">Explorar la cartera en Roza <svg><use href="#arrow"/></svg></button>
+        </div>
+        <div class="stage ledger">
+          <div class="sample">
+            <div class="sample-head">Por cobrar <span>30 sep 2026</span></div>
+            <div class="filters" role="group" aria-label="Filtrar facturas del ejemplo">
+              <button aria-pressed="true" aria-controls="vencidas">Vencidas</button>
+              <button aria-pressed="false" aria-controls="proximas">Próximos 7 días</button>
+            </div>
+            <div aria-live="polite">
+              <div id="vencidas">
+                <strong>S/ 7,080.00</strong>
+                <ul>
+                  <li><span>Comercial Alborada<small>14 días de atraso</small></span>S/ 3,540.00</li>
+                  <li><span>Textiles del Valle<small>6 días de atraso</small></span>S/ 2,360.00</li>
+                  <li><span>Logística Costa Sur<small>2 días de atraso</small></span>S/ 1,180.00</li>
+                </ul>
+              </div>
+              <div id="proximas" hidden>
+                <strong>S/ 8,850.00</strong>
+                <ul>
+                  <li><span>Suministros Norte<small>Vence el 2 de octubre</small></span>S/ 4,130.00</li>
+                  <li><span>Distribuidora Sol<small>Vence el 5 de octubre</small></span>S/ 1,770.00</li>
+                  <li><span>Oficina Central<small>Vence el 7 de octubre</small></span>S/ 2,950.00</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="story migration" id="migracion" aria-labelledby="migrar-title">
+        <div class="story-copy">
+          <div class="kicker">Migración desde MasterCont</div>
+          <h2 id="migrar-title">Cambia de sistema. <em>Conserva tu historial.</em></h2>
+          <p>Elige los ejercicios de una copia compatible y contrasta los totales de cada mes. Importa el plan de cuentas, los terceros y el diario sin modificar los archivos originales.</p>
+          <button class="more" data-slide="migracion">Ver cómo migrar <svg><use href="#arrow"/></svg></button>
+        </div>
+        <div class="transfer" aria-hidden="true">
+          <div class="years"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+          <svg viewBox="0 0 260 240" preserveAspectRatio="none">
+            <defs><g id="routes">
+              <path d="M0 30C140 30 84 120 210 120H260"/>
+              <path d="M0 90C140 90 84 120 210 120H260"/>
+              <path d="M0 150C140 150 84 120 210 120H260"/>
+              <path d="M0 210C140 210 84 120 210 120H260"/>
+            </g></defs>
+            <use href="#routes"/><use class="pulse" href="#routes"/>
+          </svg>
+          <div class="destination"><span class="mark"></span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="gallery wrap" id="galeria" aria-labelledby="galeria-title">
+      <h2 id="galeria-title">Así se ve <em>Roza.</em></h2>
+      <p class="lead">Explora el panel de tu empresa, las operaciones del día y los reportes del mes.</p>
+      <div class="device-tabs" role="group" aria-label="Pantallas de Roza">
+        <button data-scene="resumen" aria-pressed="true" aria-controls="equipos">Resumen</button>
+        <button data-scene="operaciones" aria-pressed="false" aria-controls="equipos">Operaciones</button>
+        <button data-scene="reportes" aria-pressed="false" aria-controls="equipos">Reportes</button>
+      </div>
+      <figure>
+        <div id="equipos" class="devices">
+          <button class="monitor" data-slide="inicio">
+            <span class="display"><img loading="lazy" decoding="async" width="2100" height="1365" src="public/capturas/inicio.webp" alt="Inicio de Roza en computadora"></span>
+          </button>
+          <button class="laptop" data-slide="documentos">
+            <span class="display"><img loading="lazy" decoding="async" width="2100" height="1365" src="public/capturas/documentos.webp" alt="Documentos tributarios en laptop"></span>
+          </button>
+          <button class="phone" data-slide="movil-graficos">
+            <span class="display"><img loading="lazy" decoding="async" width="804" height="1716" src="public/capturas/movil-graficos.webp" alt="Vista previa de gráficos en celular"></span>
+          </button>
+        </div>
+        <figcaption>Roza funciona en Windows. La vista en celular es ilustrativa. Android e iOS están en la <a href="#futuro">hoja de ruta</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="compare block" id="comparativa" aria-labelledby="comparar">
+      <div class="wrap" id="tecnologia">
+        <div class="kicker">Comparativa</div>
+        <h2 id="comparar">¿Qué cambia <em>con Roza?</em></h2>
+        <p class="lead">Compara el trabajo diario y la tecnología de Roza con un sistema basado en archivos locales y procesos manuales.</p>
+        <div class="switch" role="group" aria-label="Tipo de comparación">
+          <button aria-pressed="true" aria-controls="practica" data-view="practica"><svg><use href="#book"/></svg> Trabajo contable</button>
+          <button aria-pressed="false" aria-controls="tecnica" data-view="tecnica"><svg><use href="#database"/></svg> Detalles técnicos</button>
+        </div>
+        <table>
+          <thead><tr><th scope="col">Aspecto</th><th scope="col">Softwares antiguos</th><th scope="col"><span class="brand"><span></span>Roza</span></th></tr></thead>
+          <tbody id="practica">
+            <tr><th scope="row">Registro de compras</th><td>Transcribes cada factura o preparas una hoja de cálculo.</td><td>Importas la propuesta del SIRE y revisas documentos nuevos, duplicados y observaciones.</td></tr>
+            <tr><th scope="row">Asientos repetitivos</th><td>Repites cuentas e importes comprobante por comprobante.</td><td>Asignas plantillas por tipo, serie, RUC o IGV. Revisas el lote y confirmas los asientos juntos.</td></tr>
+            <tr><th scope="row">Asientos de destino</th><td>Calculas los repartos y registras el cargo y el abono a mano.</td><td>Configuras porcentajes por cuenta y centro de costo. Eliges entre generar el destino por asiento o consolidarlo por mes. <a href="#destinos">Probar el ejemplo</a></td></tr>
+            <tr><th scope="row">Cierre del mes</th><td>Cruzas hojas de cálculo para buscar diferencias de IGV.</td><td>Comparas el registro definitivo de SUNAT con los importes contabilizados y abres cada diferencia.</td></tr>
+            <tr><th scope="row">Consultas del cliente</th><td>Abres informes separados para explicar un saldo.</td><td>Pasas del estado financiero a la cuenta y al comprobante que explica el importe.</td></tr>
+          </tbody>
+          <tbody id="tecnica" hidden>
+            <tr><th scope="row">Base de datos</th><td>Tablas DBF distribuidas en carpetas por empresa y ejercicio.</td><td><strong>PostgreSQL</strong> en el equipo servidor. Los puestos consultan la misma base a través de la red local.</td></tr>
+            <tr><th scope="row">Arquitectura</th><td>Formularios de escritorio ligados a la lectura y escritura de archivos.</td><td><strong>Tauri 2 y Rust</strong> gestionan las operaciones de escritorio. React y TypeScript dan forma a la interfaz con filtros y gráficos interactivos.</td></tr>
+            <tr><th scope="row">Integridad de los lotes</th><td>La carga registro por registro puede dejar filas pendientes tras un error.</td><td>El servidor valida versiones y duplicados. Si falla una fila, la transacción se cancela completa.</td></tr>
+            <tr><th scope="row">Acceso del equipo</th><td>El acceso puede depender de quién tiene permisos sobre las carpetas.</td><td>Cuentas individuales con roles de administrador, jefe y asistente. Asignas empresas a cada asistente.</td></tr>
+            <tr><th scope="row">Recuperación</th><td>Copias las carpetas a mano y verificas qué archivos corresponden a cada ejercicio.</td><td>Respaldos cifrados y programables en formato <strong>.roza</strong>, con verificación y restauración por RUC o servidor.</td></tr>
+          </tbody>
+        </table>
+        <p class="note">La columna «Softwares antiguos» describe un escenario de referencia. Las funciones varían según el producto y la versión.</p>
+      </div>
+    </section>
+
+    <section class="roadmap block wrap" id="futuro" aria-labelledby="roadmap-title">
+      <div class="kicker">Hoja de ruta</div>
+      <h2 id="roadmap-title">Lo que viene <em>en Roza.</em></h2>
+      <p class="lead">Estas mejoras están en nuestros planes. Aún no están disponibles ni tienen fecha de lanzamiento confirmada.</p>
+      <div class="plans">
+        <article><svg><use href="#xml"/></svg><h3>XML automáticos</h3><p>Descargar los XML y asociarlos a cada comprobante para reducir la carga manual de sustentos.</p></article>
+        <article><svg><use href="#box"/></svg><h3>Inventario y kardex</h3><p>Seguir entradas, salidas y saldos por producto y consultar el costo de cada movimiento.</p></article>
+        <article><svg><use href="#cycle"/></svg><h3>Cierre y apertura anual</h3><p>Generar automáticamente los asientos de cierre del ejercicio y trasladar los saldos de apertura al año siguiente.</p></article>
+        <article><svg><use href="#bank"/></svg><h3>Conciliación bancaria</h3><p>Cruzar el estado de cuenta del banco con los movimientos contables para localizar diferencias y partidas pendientes.</p></article>
+        <article><svg><use href="#trend"/></svg><h3>Más estados financieros</h3><p>Incorporar el Estado de Flujos de Efectivo y el Estado de Cambios en el Patrimonio.</p></article>
+        <article><svg><use href="#devices"/></svg><h3>macOS, Android e iOS</h3><p>Ampliar la disponibilidad de Roza más allá de Windows para trabajar desde Mac, tabletas y teléfonos.</p></article>
+      </div>
+    </section>
+
+    <section id="preguntas" class="faq block wrap">
+      <div>
+        <div class="kicker">Preguntas frecuentes</div>
+        <h2>Antes de dar <em>el paso.</em></h2>
+      </div>
+      <div>
+        <details><summary>¿Puedo traer mi historial de MasterCont?</summary><p>Sí. Elige la empresa y los ejercicios desde una copia compatible. Roza te permite revisar los totales mensuales y las observaciones antes de importar el plan, los terceros y el diario. La migración no reconstruye la cartera pendiente, los adjuntos ni las propuestas SIRE.</p></details>
+        <details><summary>¿Necesito internet para trabajar?</summary><p>Roza se instala en Windows y guarda los datos en el equipo que elijas como servidor. Puedes trabajar en la red local mientras ese equipo y su sesión estén activos. Las consultas en línea a SUNAT requieren internet. También puedes cargar propuestas desde archivos TXT o ZIP.</p></details>
+        <details><summary>¿Puedo llevar varias empresas con mi equipo?</summary><p>Sí. En la versión completa puedes cambiar de empresa y período, crear usuarios y asignar los RUC que atenderá cada asistente. Cada puesto se conecta al servidor de la oficina con su propia cuenta.</p></details>
+        <details><summary>¿Roza presenta mis registros ante SUNAT?</summary><p>Importar una propuesta o generar asientos en Roza no modifica los registros de SUNAT. Puedes revisar el comparativo y preparar el preliminar. La presentación se realiza por separado.</p></details>
+        <details><summary>¿Qué incluirá la demo gratuita?</summary><p>La demo permitirá trabajar con una empresa y un usuario. La descarga aún está en preparación. <button class="text-link" data-tour>Ver el recorrido con datos de ejemplo</button></p></details>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>Tu próximo cierre, <em>con Roza.</em></h2>
+      <button class="pill" data-demo>Probar gratis <svg><use href="#arrow"/></svg></button>
+      <p>Próximamente en Windows · 1 empresa y 1 usuario</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#inicio"><span></span>Roza</a>
+      <span>Software contable para Windows</span>
+      <a href="manual.html">Manual de uso</a>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <dialog id="demo" aria-labelledby="demo-title">
+    <button class="round close" aria-label="Cerrar"><svg><use href="#plus"/></svg></button>
+    <span class="mark"></span>
+    <div class="kicker">Próximamente</div>
+    <h2 id="demo-title">Demo gratuita</h2>
+    <div class="limits"><span><svg><use href="#building"/></svg>1 empresa</span><span><svg><use href="#user"/></svg>1 usuario</span></div>
+    <p>La descarga para Windows está en preparación. Mientras tanto, explora las pantallas de Roza con datos de ejemplo.</p>
+    <button class="pill dark" data-tour><svg><use href="#play"/></svg> Ver recorrido</button>
+  </dialog>
+  <dialog id="tour" aria-labelledby="slide-title">
+    <div class="tools">
+      <span id="position"></span>
+      <h2 id="slide-title" aria-live="polite"></h2>
+      <button class="round tour-theme" role="switch" aria-label="Modo nocturno" aria-checked="false"><svg><use href="#moon"/></svg></button>
+      <button class="round zoom" aria-label="Ampliar captura" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+      <button class="round close" aria-label="Cerrar"><svg><use href="#plus"/></svg></button>
+    </div>
+    <div class="viewport" tabindex="0" aria-label="Captura de la aplicación"><img width="2100" height="1365" alt=""></div>
+    <div class="controls">
+      <button class="round prev" aria-label="Anterior"><svg><use href="#arrow"/></svg></button>
+      <p id="description"></p>
+      <button class="round next" aria-label="Siguiente"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
